@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LearnHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>LearnHub</h1>
+    <div class="user-bar">
+      <span>{{ user_name }} ({{ user_role }})</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if user_role == 'teacher' %}
+      <section class="card">
+        <h2>Create a Course</h2>
+        <form method="POST" action="{{ url_for('add_course') }}">
+          <input type="text" name="title" placeholder="Course title" required>
+          <textarea name="description" placeholder="Course description" required></textarea>
+          <button type="submit">Add Course</button>
+        </form>
+      </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>Courses</h2>
+      {% if courses %}
+        {% for c in courses %}
+          <div class="course-item">
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.description }}</p>
+            <small>Teacher: {{ c.teacher_name or 'Teacher' }}</small>
+            <div class="actions">
+              <a href="{{ url_for('course_detail', course_id=c.id) }}">Lessons</a>
+              <a href="{{ url_for('quiz', course_id=c.id) }}">Quiz</a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No courses yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

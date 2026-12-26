@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz: {{ course.title }} | LearnHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Quiz: {{ course.title }}</h1>
+    <div class="user-bar">
+      <a href="{{ url_for('index') }}">Courses</a>
+      <span>{{ user_name }} ({{ user_role }})</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if result %}
+      <section class="card">
+        <h2>Result</h2>
+        <p><strong>{{ result.student_name }}</strong> scored <strong>{{ result.score }} / {{ result.total }}</strong></p>
+      </section>
+    {% endif %}
+
+    {% if user_role == 'teacher' %}
+      <section class="card">
+        <h2>Add Question</h2>
+        <form method="POST">
+          <input type="hidden" name="action" value="add_question">
+          <input type="text" name="question" placeholder="Question prompt" required>
+          <input type="text" name="options" placeholder="Options (comma-separated, e.g. A, B, C, D)" required>
+          <input type="number" name="correct_index" min="0" placeholder="Correct index (0, 1, 2...)" required>
+          <button type="submit">Add Question</button>
+        </form>
+      </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>Questions</h2>
+      {% if questions %}
+        <form method="POST">
+          <input type="hidden" name="action" value="submit_quiz">
+          {% for q in questions %}
+            <div class="question-block">
+              <p><strong>{{ loop.index }}. {{ q.prompt }}</strong></p>
+              {% for opt in q.options %}
+                <label>
+                  <input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}" {% if user_role != 'student' %}disabled{% endif %}>
+                  {{ opt }}
+                </label><br>
+              {% endfor %}
+            </div>
+          {% endfor %}
+
+          {% if user_role == 'student' %}
+            <button type="submit">Submit Quiz</button>
+          {% else %}
+            <p>Teachers cannot submit student quiz attempts.</p>
+          {% endif %}
+        </form>
+      {% else %}
+        <p>No questions added yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Attempts</h2>
+      {% if attempts %}
+        <ul>
+          {% for a in attempts %}
+            <li>{{ a.student_name }} — {{ a.score }} / {{ a.total }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No attempts yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

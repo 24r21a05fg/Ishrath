@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <title>{{ course["title"] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a href="/">← Back</a>
+  <h1>{{ course["title"] }}</h1>
+  <p><a href="/quiz/{{ course['id'] }}">Take Quiz ({{ q_count }})</a></p>
+
+  <form method="POST" action="/course/{{ course['id'] }}/add-lesson">
+    <input type="text" name="title" placeholder="Lesson title" required>
+    <textarea name="notes" placeholder="Notes" required></textarea>
+    <button type="submit">Save Lesson</button>
+  </form>
+
+  {% for l in lessons %}
+    <div class="card">
+      <h3>{{ l["title"] }}</h3>
+      <p>{{ l["notes"] }}</p>
+    </div>
+  {% endfor %}
+</body>
+</html>
