@@ -6,34 +6,34 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <div class="card">
-    <h1>LearnHub</h1>
-    <h2>{{ 'Create Account' if mode == 'register' else 'Sign In' }}</h2>
-
-    {% if error %}
-      <p class="error">{{ error }}</p>
-    {% endif %}
-
-    <form method="POST">
-      {% if mode == 'register' %}
-        <input type="text" name="name" placeholder="Full name" required>
+  <main class="container">
+    <section class="card">
+      <h2>{{ 'Create Account' if mode == 'register' else 'Login' }}</h2>
+      {% if error %}
+        <p class="error">{{ error }}</p>
       {% endif %}
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="password" name="password" placeholder="Password" required>
-      {% if mode == 'register' %}
-        <select name="role">
-          <option value="student">Student</option>
-          <option value="teacher">Teacher</option>
-        </select>
-      {% endif %}
-      <button type="submit">{{ 'Register' if mode == 'register' else 'Login' }}</button>
-    </form>
 
-    {% if mode == 'register' %}
-      <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
-    {% else %}
-      <p>New here? <a href="{{ url_for('register') }}">Register</a></p>
-    {% endif %}
-  </div>
+      <form method="POST">
+        {% if mode == 'register' %}
+          <input type="text" name="name" placeholder="Full name" required>
+        {% endif %}
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        {% if mode == 'register' %}
+          <select name="role">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        {% endif %}
+        <button type="submit">{{ 'Register' if mode == 'register' else 'Login' }}</button>
+      </form>
+
+      {% if mode == 'register' %}
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+      {% else %}
+        <p>New here? <a href="{{ url_for('register') }}">Register</a></p>
+      {% endif %}
+    </section>
+  </main>
 </body>
 </html>
